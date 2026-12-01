@@ -11,12 +11,15 @@ allowBuilds:
   esbuild: true
 
 # Vite+ uses its own version for the Vite-compatible package.
+# Video.js is our own project, so the site can pick up new releases straight away.
 minimumReleaseAgeExclude:
+  - '@videojs/*'
+  - video.js
   - autoprefixer@10.6.1
 
 peerDependencyRules:
   allowedVersions:
-    vite: '0.3.2 || 1.3.0'
+    vite: '0.3.2 || 8.3.8001'
 
 # Newer cssnano plugins rewrite selector lists with `:is()`, which would change dist/plyr.css from the published builds.
 overrides:
